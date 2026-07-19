@@ -1,12 +1,12 @@
 # Maps Real Rating
 
-It started once I realised Google Maps is now published the "removed reviews" count. See [post on X](https://x.com/vanrohan776/status/2076204575925698818)
+It started once I realised Google Maps now publishes the "removed reviews" count. [post on X](https://x.com/vanrohan776/status/2076204575925698818)
 
 Estimates an alternate Google Maps star rating by counting removed reviews as 1-star.
 
 ## How it's calculated
 
-Google discloses an upper-bound count of the reviews it removed from a place.
+Google discloses a range of the nr of reviews it removed from a place.
 Each removed review is treated as 1 star and added back in:
 
     adjusted = (rating * total + removed) / (total + removed)
@@ -14,8 +14,6 @@ Each removed review is treated as 1 star and added back in:
 - `rating`  Google's displayed average
 - `total`   Google's review count
 - `removed` disclosed upper bound of removed reviews
-
-Result is clamped to the 1-5 range.
 
 ## Example
 
@@ -25,4 +23,4 @@ Google shows 4.7 from 560 reviews, up to 50 removed:
 
 Shown as: `Real rating 4.4 (610)`.
 
-Estimate only: Google gives an upper bound, so the result may be inaccurate.
+A novelty metric, not a verdict. Assumes every removed review was a real 1-star. Read the math before trusting it.
